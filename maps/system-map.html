@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>How the agent operating system works</title>
+
+<style>
+:root {
+  --bg: #f4f6f8; --card: #ffffff; --ink: #14191f; --ink-2: #46505c; --line: #c5ccd4; --wire: #5c6773;
+  --stage: #1d2733; --stage-ink: #ffffff; --stage-2: #c9d3de;
+  --agent: #1d4f91; --agent-bg: #e6effa; --agent-line: #9dbce0;
+  --own: #8a4b00; --own-bg: #fff1d6; --own-line: #e2a94a; --own-solid: #e79a1c;
+  --chk: #17603a; --chk-bg: #e5f4ea; --chk-line: #94cba9; --chk-solid: #2c8a57;
+  --plan: #5b4a8a; --plan-bg: transparent; --plan-line: #8f7fc0;
+  --off: #a02a22; --off-bg: #fdecea;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11151a; --card: #1a2027; --ink: #eef2f6; --ink-2: #b4bfcb; --line: #3a4551; --wire: #93a0ae;
+    --stage: #dce4ec; --stage-ink: #11151a; --stage-2: #3b4754;
+    --agent: #a8cbf5; --agent-bg: #17293f; --agent-line: #35587f;
+    --own: #ffce7a; --own-bg: #35260c; --own-line: #8a6420; --own-solid: #e79a1c;
+    --chk: #9adcb3; --chk-bg: #12301f; --chk-line: #2f6b48; --chk-solid: #3ea56c;
+    --plan: #c6b8f2; --plan-line: #7e6db3;
+    --off: #ffaca4; --off-bg: #3d1a17;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); font: 13px/1.38 var(--sans); }
+body { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.scroll { overflow-x: auto; }
+.canvas { width: 1584px; margin: 0 auto; padding: 26px 40px 10px 24px; }
+.notes { max-width: 1584px; margin: 0 auto; padding: 26px 40px 40px 24px; }
+.canvas { position: relative; }
+
+/* heading and legend */
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 18px; }
+h1 { font-size: 27px; line-height: 1.15; letter-spacing: -0.01em; }
+.top p { font-size: 15px; color: var(--ink-2); margin-top: 5px; }
+.legend { display: grid; grid-template-columns: repeat(4, auto); gap: 6px 20px; font-size: 12.5px; color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.sw { width: 24px; height: 15px; border-radius: 3px; border: 1.5px solid; flex: none; }
+.sw.a { background: var(--agent-bg); border-color: var(--agent-line); }
+.sw.o { background: var(--own-bg); border-color: var(--own-line); }
+.sw.c { background: var(--chk-bg); border-color: var(--chk-line); }
+.ld { width: 11px; height: 11px; margin: 0 2px; transform: rotate(45deg); background: var(--own-solid); flex: none; }
+.ld.g2 { background: var(--chk-solid); }
+.lb { width: 24px; border-top: 2px dashed var(--off); flex: none; }
+.sw.p { border: 1.5px dashed var(--plan-line); }
+
+/* shared pieces */
+.tag { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 5px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.tag.off { color: var(--off); background: var(--off-bg); }
+.tag.adv { color: var(--plan); border: 1px solid var(--plan-line); padding: 2px 4px; }
+.n { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 700 11px/1 var(--sans); vertical-align: 1px; flex: none; text-decoration: none; }
+code, .sk { font-family: var(--mono); font-size: 12px; }
+svg { display: block; overflow: visible; }
+.w { fill: none; stroke: var(--wire); stroke-width: 1.7; }
+.w.back { stroke: var(--off); stroke-dasharray: 5 3; }
+.w.skip { stroke: var(--wire); stroke-dasharray: none; }
+.h { fill: var(--wire); } .h.back { fill: var(--off); }
+svg text { font: 12.5px var(--sans); fill: var(--ink-2); }
+svg text.b { fill: var(--off); }
+svg text.s { font-weight: 650; fill: var(--ink); }
+
+/* 1 intake */
+.intake { display: grid; grid-template-columns: 112px 190px 214px 176px 214px 1fr; column-gap: 28px; align-items: stretch; }
+.box { position: relative; background: var(--card); border: 1.5px solid var(--line); border-radius: 6px; padding: 9px 11px; }
+.box h3 { font-size: 14.5px; margin-bottom: 3px; }
+.box p { color: var(--ink-2); }
+.box.own { background: var(--own-bg); border-color: var(--own-line); }
+.box.own h3 { color: var(--own); }
+.box.adv { border: 1.5px dashed var(--plan-line); }
+.box.cos { background: var(--agent-bg); border: 2px solid var(--agent); }
+.box.cos h3 { font-size: 17px; color: var(--agent); }
+.box.next::after, .flow > li:not(:last-child)::after { content: ""; position: absolute; left: 100%; top: 50%; width: 27px; height: 11px; margin: -5.5px 0 0 1px; background: var(--wire); clip-path: polygon(0 42%, 62% 42%, 62% 0, 100% 50%, 62% 100%, 62% 58%, 0 58%); }
+
+/* grid with a label gutter and seven stage columns */
+.g { display: grid; grid-template-columns: 120px repeat(7, 192px); column-gap: 8px; }
+.lab { font-size: 13.5px; font-weight: 700; padding: 8px 6px 8px 0; line-height: 1.25; }
+.lab small { display: block; font-size: 12px; font-weight: 400; color: var(--ink-2); margin-top: 3px; line-height: 1.32; }
+.c2 { grid-column: 2; } .c3 { grid-column: 3; } .c4 { grid-column: 4; } .c5 { grid-column: 5; } .c6 { grid-column: 6; } .c7 { grid-column: 7; } .c8 { grid-column: 8; }
+.route { background: var(--card); border: 1.5px solid var(--wire); border-radius: 6px; padding: 8px 10px; }
+.route h3 { font-size: 14.5px; margin-bottom: 2px; }
+.route p { color: var(--ink-2); }
+.route .end { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--line); color: var(--ink); }
+
+/* stage headers */
+.stage { position: relative; background: var(--stage); color: var(--stage-ink); padding: 9px 14px 9px 24px; margin-right: -14px; min-height: 64px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
+.stage.first { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-left: 13px; }
+.stage.last { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%); margin-right: 0; }
+.stage h2 { font-size: 16px; line-height: 1.2; }
+.stage p { font-size: 12.5px; color: var(--stage-2); line-height: 1.3; margin-top: 2px; }
+.gw { position: relative; display: flex; }
+.gw .stage { flex: 1; }
+.dia { position: absolute; z-index: 2; right: -14px; top: calc(50% - 10.5px); width: 21px; height: 21px; transform: rotate(45deg); background: var(--own-solid); border: 2.5px solid var(--bg); }
+.dia.chk { background: var(--chk-solid); }
+
+/* matrix rows */
+.row { border-top: 1px solid var(--line); padding: 7px 0; }
+.cell { padding: 3px 6px 3px 8px; }
+.cell .sk { display: block; font-weight: 600; font-size: 12.5px; }
+.cell span:not(.sk) { color: var(--ink-2); }
+.cell span:not(.sk) + .sk { margin-top: 4px; }
+.art { position: relative; background: var(--card); border: 1.5px solid var(--line); border-radius: 0 0 0 0; padding: 7px 10px; }
+.art b { display: block; }
+.art span { color: var(--ink-2); }
+.dec { background: var(--own-bg); border-left: 4px solid var(--own-line); padding: 7px 9px; }
+.dec.none { background: none; border-left-color: var(--line); color: var(--ink-2); }
+.dec b { color: var(--own); }
+.ver { background: var(--chk-bg); border-left: 4px solid var(--chk-line); padding: 7px 9px; }
+.who { row-gap: 5px; }
+.bar { background: var(--agent-bg); border: 1.5px solid var(--agent-line); border-radius: 5px; padding: 6px 10px; }
+.bar b { color: var(--agent); }
+.bar.lead { background: var(--agent); border-color: var(--agent); color: var(--bg); }
+.bar.lead b { color: inherit; font-size: 14px; }
+.bar.work { position: relative; }
+.bar.work::before { content: ""; position: absolute; left: 20px; bottom: 100%; height: 6px; width: 2px; margin-bottom: 1px; background: var(--agent); }
+.drop { width: 2px; margin: -6px 0; background: var(--agent); }
+.plan { border: 1.5px dashed var(--plan-line); border-radius: 5px; padding: 7px 10px; }
+.plan b { color: var(--plan); }
+
+/* wiki and OS lane */
+.lane { border: 1.5px solid var(--wire); border-radius: 6px; margin-top: 14px; background: var(--card); width: 1520px; }
+.lane header { display: flex; align-items: baseline; gap: 12px; padding: 8px 12px 0; }
+.lane h2, .always h2 { font-size: 16px; }
+.lane header p { color: var(--ink-2); }
+.flow { display: grid; column-gap: 28px; padding: 9px 12px 12px; align-items: stretch; }
+.flow > li { position: relative; border: 1.5px solid var(--line); border-radius: 5px; padding: 7px 10px; background: var(--bg); }
+.flow > li b { display: block; }
+.flow > li.ag { background: var(--agent-bg); border-color: var(--agent-line); } .flow > li.ag b { color: var(--agent); }
+.flow > li.ck { background: var(--chk-bg); border-color: var(--chk-line); } .flow > li.ck b { color: var(--chk); }
+.flow > li.ow { background: var(--own-bg); border-color: var(--own-line); } .flow > li.ow b { color: var(--own); }
+.k { grid-template-columns: 206px 206px 176px 236px 1fr 226px; }
+.o { grid-template-columns: 440px 440px 1fr; border-top: 1px solid var(--line); }
+.body { position: relative; width: 1520px; }
+.bypass { position: absolute; left: 1520px; top: 48px; bottom: -36px; width: 24px; border: 1.7px solid var(--wire); border-left: 0; border-radius: 0 6px 6px 0; }
+.bypass::after { content: ""; position: absolute; left: -1px; bottom: -6px; border: 5.5px solid transparent; border-right: 10px solid var(--wire); border-left: 0; }
+
+/* always on */
+.always { margin-top: 18px; width: 1520px; }
+.always > p { color: var(--ink-2); }
+.quad { display: grid; grid-template-columns: 1fr 1.32fr 1fr 1fr; column-gap: 26px; margin-top: 9px; }
+.quad section { border-top: 3px solid var(--wire); padding-top: 7px; }
+.quad section.code { border-top-color: var(--chk-solid); }
+.quad h3 { font-size: 14.5px; margin-bottom: 4px; }
+.quad li { padding: 3px 0; color: var(--ink-2); }
+.quad li b { color: var(--ink); font-weight: 650; }
+.quad .foot { margin-top: 5px; padding: 6px 9px; background: var(--own-bg); border-left: 4px solid var(--own-line); }
+
+/* notes under the diagram */
+.notes { font-size: 14.5px; line-height: 1.5; }
+.notes h2 { font-size: 19px; margin: 0 0 4px; }
+.notes > p { color: var(--ink-2); max-width: 1000px; }
+.find { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 44px; margin: 14px 0 28px; }
+.find li { display: grid; grid-template-columns: 24px 1fr; scroll-margin-top: 20px; }
+.find .n { margin-top: 3px; }
+.find b { display: block; }
+.find p { color: var(--ink-2); }
+.src { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 26px; margin-top: 10px; font-size: 13.5px; }
+a { color: var(--agent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--agent); outline-offset: 2px; }
+@media (max-width: 900px) { .find { grid-template-columns: 1fr; } .src { grid-template-columns: 1fr 1fr; } }
+@media print { .scroll { overflow: visible; } }
+a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}a.doc:hover{text-decoration-thickness:2px}a.doc:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
+</head>
+<body>
+<div class="scroll">
+<main class="canvas" id="map">
+
+<div class="top">
+  <div>
+    <h1>How the agent operating system works</h1>
+    <p>One request, from the owner’s prompt to a checked result. Read down. As configured on <time datetime="2026-12-22" id="snap">2026-12-22</time>.</p>
+  </div>
+  <ul class="legend" aria-label="Legend">
+    <li><i class="sw a"></i>An agent does it</li>
+    <li><i class="sw o"></i>The owner decides</li>
+    <li><i class="sw c"></i>A check must pass</li>
+    <li><i class="ld"></i><i class="ld g2"></i>Gate between stages</li>
+    <li><i class="sw p"></i>Planned, or a hint only</li>
+    <li><span class="tag off">OFF</span>Built, not active</li>
+    
+    <li><i class="lb"></i>Work goes back</li>
+  </ul>
+</div>
+
+<section class="intake" aria-label="Stage 1, intake">
+  <div class="box own next"><h3>Owner</h3><p>Asks, decides, approves</p></div>
+  <div class="box next"><h3>T3 Code</h3><p>Desktop, browser or phone. A CLI can also be opened directly.</p></div>
+  <div class="box adv next"><h3><a class="doc" target="_top" href="../architecture/domains/orchestration/">Router</a> <span class="tag adv">HINT ONLY</span> </h3><p>Suggests a path, role and skill. Grants nothing, blocks nothing.</p></div>
+  <div class="box next"><h3>Agent runtime</h3><p>Claude Code, Codex or Antigravity</p></div>
+  <div class="box next"><h3>Loaded at start</h3><p>Global profile, nearest <code>AGENTS.md</code>, memory brief</p></div>
+  <div class="box cos"><h3><a class="doc" target="_top" href="../workflow/agents/">1 Intake: Chief of Staff</a> </h3><p>The session the owner talks to. It settles the target, goal, authority and proof of done, then takes the lightest route that fits, and asks when the target is unclear. How-to questions go to <span class="sk">sdlc-help</span>.</p></div>
+</section>
+
+<svg width="1520" height="46" aria-hidden="true">
+  <path class="w" d="M1290 0V20M224 38V20H1424V38M424 20V38M824 20V38M1024 20V38M1224 20V38"></path>
+  <path class="h" d="M218.500 36h11l-5.500 10zM418.500 36h11l-5.500 10zM818.500 36h11l-5.500 10zM1018.500 36h11l-5.500 10zM1218.500 36h11l-5.500 10zM1418.500 36h11l-5.500 10z"></path>
+</svg>
+
+<div class="body"><i class="bypass" aria-hidden="true"></i>
+<section class="g" aria-label="Routes" id="routes">
+  <div class="lab"><a class="doc" target="_top" href="../workflow/routes/">Routes</a> <small>Chosen again when scope, risk or dependencies change</small></div>
+  <div class="route c2"><h3>Research</h3><p>A question to trace or weigh</p><p class="end">Can stop after stage 2</p></div>
+  <div class="route c3"><h3>Feature, architecture</h3><p>Decisions are still open</p><p class="end">Architecture can stop at an ADR</p></div>
+  <div class="route c5"><h3>Quick fix, refactor</h3><p>Or a ready ticket. The goal is already settled.</p><p class="end">Starts at stage 5</p></div>
+  <div class="route c6"><h3>Direct</h3><p>An answer or one bounded action. No skill needed.</p><p class="end">Checked, then done</p></div>
+  <div class="route c7"><h3>Standalone skill</h3><p>One named job: review, handoff, resume, council</p><p class="end">Ends with its own output</p></div>
+  <div class="route c8" id="r-wiki"><h3>Wiki or OS</h3><p>Has its own contract. Skips the delivery stages.</p><p class="end">Continues in the lane below</p></div>
+</section>
+
+<svg width="1520" height="30" aria-hidden="true">
+  <path class="w" d="M224 1V20M424 1V20M824 1V20"></path>
+  <path class="h" d="M218.500 18h11l-5.500 10zM418.500 18h11l-5.500 10zM818.500 18h11l-5.500 10z"></path>
+</svg>
+
+<section class="g" aria-label="Delivery stages" id="stages">
+  <div class="lab"><a class="doc" target="_top" href="../workflow/stages/">Delivery stages</a> <small>Only those the task needs</small></div>
+  <div class="gw c2"><div class="stage first"><h2><a class="doc" target="_top" href="../workflow/stages/#2-investigate">2 Investigate</a> </h2><p>Find the facts or the cause</p></div></div>
+  <div class="gw c3"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#3-design">3 Design</a> </h2><p>Settle the open decisions</p></div><i class="dia"></i></div>
+  <div class="gw c4"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#4-plan">4 Plan</a> </h2><p>Write the spec, cut it into tickets</p></div><i class="dia"></i></div>
+  <div class="gw c5"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#5-build">5 Build</a> </h2><p>Change one small piece at a time</p></div></div>
+  <div class="gw c6"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#6-verify">6 Verify</a> </h2><p>Prove it, then review it</p></div><i class="dia chk"></i></div>
+  <div class="gw c7"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#7-document-and-ship">7 Document, ship</a> </h2><p>Update docs, commit, deliver</p></div><i class="dia"></i></div>
+  <div class="gw c8"><div class="stage last"><h2><a class="doc" target="_top" href="../workflow/stages/#8-reflect">8 Reflect</a> </h2><p>Improve the setup for next time</p></div></div>
+</section>
+
+<div style="position:relative">
+<div class="lab" style="position:absolute;left:0;top:4px;width:118px">Shortcuts and returns</div>
+<svg width="1520" height="120" role="img" aria-label="Shortcut from Design to Build when the work fits one session. Returns: Verify to Build on a failed check, Release to Verify when the patch changes, Build to Design when the design is contested, Build to Investigate when no cause is found, Reflect to Intake with accepted proposals.">
+  <path class="w" d="M424 0V20H770V9"></path><path class="h" d="M764.500 11h11l-5.500 -10z"></path>
+  <text x="500" y="15">fits one session: skip Plan</text>
+  <path class="w back" d="M985 0V20H880V9"></path><path class="h back" d="M874.500 11h11l-5.500 -10z"></path>
+  <text class="b" x="876" y="36">fails, or a serious finding</text>
+  <path class="w back" d="M1200 0V20H1070V9"></path><path class="h back" d="M1064.500 11h11l-5.500 -10z"></path>
+  <text class="b" x="1080" y="36">patch changed: re-check</text>
+  <path class="w back" d="M850 0V50H460V9"></path><path class="h back" d="M454.500 11h11l-5.500 -10z"></path>
+  <text class="b" x="500" y="45">design is contested</text>
+  <path class="w back" d="M825 0V78H224V9"></path><path class="h back" d="M218.500 11h11l-5.500 -10z"></path>
+  <text class="b" x="500" y="73">no cause on the first pass: debug, then come back</text>
+  <path class="w back" d="M1424 0V106H150"></path><path class="h back" d="M152 100.500v11l-10 -5.500z"></path>
+  <text class="b" x="500" y="101">accepted proposals come back as new requests</text>
+  <text class="s" x="0" y="110">to stage 1, Intake</text>
+</svg>
+</div>
+
+<section class="g row who" aria-label="Who does it">
+  <div class="lab" style="grid-row:1/4"><a class="doc" target="_top" href="../workflow/agents/">Who does it</a> <small>A brief goes down with scope, authority and checks. Evidence comes back up.</small></div>
+  <div class="bar lead" style="grid-column:2/9;grid-row:1"><b>Chief of Staff</b> leads every stage, briefs each specialist, re-runs their checks and integrates one result at a time. Small tasks stay here.</div>
+  <div class="bar work" style="grid-column:2/4;grid-row:2"><b>researcher</b> gathers cited evidence. Read-only.</div>
+  <div class="bar work" style="grid-column:5;grid-row:2/4"><b>engineer</b> builds and tests, only in assigned paths. Parallel tickets each get a worktree.</div>
+  <div class="bar work" style="grid-column:6;grid-row:2"><b>qa-engineer</b> uses the real app, for large or risky changes</div>
+  <div class="bar work" style="grid-column:7;grid-row:2"><b>technical-writer</b> docs here, ADRs at any stage</div>
+  <i class="drop" style="grid-column:4;grid-row:2;margin-left:20px"></i>
+  <i class="drop" style="grid-column:7;grid-row:2;margin-left:-5px"></i>
+  <div class="bar" style="grid-column:3/5;grid-row:3"><b>architect</b> drafts design, criteria and slices. Read-only.</div>
+  <div class="bar" style="grid-column:6/8;grid-row:3"><b>reviewer</b> reads the final patch. Never its author.</div>
+</section>
+
+<section class="g row" aria-label="Skills">
+  <div class="lab">Skills opened<small>Read before the stage starts</small></div>
+  <div class="cell c2"><span class="sk">res-investigate</span><span>facts and history</span><span class="sk">eng-debug</span><span>hard bugs</span></div>
+  <div class="cell c3"><span class="sk">eng-grill-me</span><span>rounds of questions until nothing is open</span></div>
+  <div class="cell c4"><span class="sk">eng-spec</span><span class="sk">eng-tickets</span><span class="sk">eng-eval</span><span>test cases before code </span></div>
+  <div class="cell c5"><span class="sk">eng-build</span><span>feature, bug-fix or refactoring playbook</span><span class="sk">eng-test</span><span>fail first, then pass</span></div>
+  <div class="cell c6"><span class="sk">eng-test</span><span>on the real surface</span><span class="sk">eng-review</span><span>standards, spec, security</span></div>
+  <div class="cell c7"><span class="sk">doc-developer-<wbr>documentation</span><span class="sk">eng-ship</span><span>commit, PR, merge, close</span></div>
+  <div class="cell c8"><span class="sk">eng-retro</span><span>on request</span><span class="sk">ops-handoff</span><span>at any stage</span></div>
+</section>
+
+<section class="g row" aria-label="Artifacts">
+  <div class="lab">Hands over<small>Each output is the next stage’s input</small></div>
+  <div class="art c2"><b>Findings or cause</b><span>cited, in chat</span></div>
+  <div class="art c3"><b>Settled design</b><span>plus approved ADRs and glossary terms</span></div>
+  <div class="art c4"><b>Spec and tickets</b><span>with blockers, in GitHub Issues once approved</span></div>
+  <div class="art c5"><b>Patch with proof</b><span>failing before, passing after</span></div>
+  <div class="art c6"><b>Verdicts</b><span>result per criterion, graded findings</span></div>
+  <div class="art c7"><b>Docs, commits, PR</b><span>commits stay local until the owner approves a push</span></div>
+  <div class="art c8"><b>Proposals, handoff</b><span>the next session resumes from the record</span></div>
+</section>
+
+<section class="g row" aria-label="Owner decisions">
+  <div class="lab"><a class="doc" target="_top" href="../workflow/approvals/">Owner decides</a> <small>No answer means that action waits </small></div>
+  <div class="dec c2">Whether anything changes as a result</div>
+  <div class="dec c3">Each round of questions, the whole design, every ADR</div>
+  <div class="dec c4">Test boundaries, the ticket split, every tracker write</div>
+  <div class="dec c5"><b>Permission to build.</b> Approving a plan does not grant it.</div>
+  <div class="dec none c6">Nothing, unless scope or access is missing</div>
+  <div class="dec c7"><b>Push, PR and merge.</b> One never implies the next.</div>
+  <div class="dec c8">Which proposals to apply</div>
+</section>
+
+<section class="g row" aria-label="Checks">
+  <div class="lab"><a class="doc" target="_top" href="../workflow/stages/">Must be true</a> <small>Before moving on</small></div>
+  <div class="ver c2">Claims trace to a primary source</div>
+  <div class="ver c3">No open question is left</div>
+  <div class="ver c4">Slices can be tested alone, blockers named</div>
+  <div class="ver c5">Each piece passes before the next begins</div>
+  <div class="ver c6">No critical or high finding is open</div>
+  <div class="ver c7">Hooks pass. The full branch is reviewed.</div>
+  <div class="ver c8">The lesson will outlast this session</div>
+</section>
+
+<section class="g row" aria-label="Planned">
+  <div class="lab">Planned<small>Not running today</small></div>
+  <div class="plan" style="grid-column:2/5"><b>Router in charge.</b> It would choose the route, keep durable jobs and enforce stop controls. Design accepted.</div>
+  <div class="plan" style="grid-column:5/8"><b>Software factory.</b> T3 Code Workflows would run build, debug, verify and document. Proposed, no proof of concept yet.</div>
+  <div class="plan" style="grid-column:8"><b>Behavior tests</b> for these stages. Paused.</div>
+</section>
+
+</div>
+
+<section class="lane" id="wiki-lane" aria-label="Wiki and OS lane">
+  <header><h2><a class="doc" target="_top" href="../architecture/overview/#the-knowledge-wiki">Wiki or OS lane</a> </h2><p>Knowledge and machine work, with separate gates</p></header>
+  <ol class="flow k">
+    <li><b>Capture</b>X posts, starred repos, papers, saved research</li>
+    <li class="ag"><b>wiki-synthesize</b>drafts a page, with a source for each claim</li>
+    <li class="ck"><b>hq wiki check</b>tests format, links, secrets</li>
+    <li class="ag"><b>wiki-librarian</b>second agent, fresh context: accept, revise once or drop</li>
+    <li><b>Knowledge page publishes at once</b>marked unverified. Entity and analysis pages wait.</li>
+    <li class="ow"><b>Owner</b>verifies knowledge, signs entities and analyses</li>
+  </ol>
+  <ol class="flow o">
+    <li><b>Machine change</b>under the workstation reference</li>
+    <li class="ck"><b>Check the live state</b>and the expected behavior, then report</li>
+    <li class="ag"><b>systems-scribe</b>records it each night from Git and read-only probes</li>
+  </ol>
+</section>
+
+<section class="always" aria-label="Always on">
+  <h2>Always on, under every route</h2>
+  <div class="quad">
+    <section><h3><a class="doc" target="_top" href="../governance/standards/">What agents are told</a> </h3><ul>
+      <li><b>One profile source</b> builds the global instructions for all three runtimes</li>
+      <li><b>Rules read when needed:</b> <span>placement</span>, <span>publishing</span>, <span>local commits</span>, <span>ADR activation</span>, <span>legal</span></li>
+      <li><b>Nearest <code>AGENTS.md</code></b> wins for project facts </li>
+      <li><b>Skills and playbooks</b> open one stage at a time</li></ul></section>
+    <section class="code"><h3><a class="doc" target="_top" href="../architecture/domains/safety-and-permissions/">What code can stop</a> </h3><ul>
+      <li><b>Destructive Git commands</b></li>
+      <li><b>Writes to protected backups</b></li>
+      <li><b>Bad commits:</b> hooks in the harness and wiki repositories</li>
+      <li><b>Unsigned wiki pages:</b> the owner’s approval is tied to the exact content</li>
+      <li><b>Validators</b> check placement, skills and issue plans. They report and never approve.</li>
+      <li><b>Automatic checkpoint push</b> <span class="tag off">OFF</span> timers disabled</li></ul>
+      <p class="foot">Coverage differs by runtime. Every other gate here is an instruction the agent must follow.</p></section>
+    <section><h3><a class="doc" target="_top" href="../architecture/domains/memory-and-context/">What carries over</a> </h3><ul>
+      <li><b>Session start</b> loads a memory brief</li>
+      <li><b>Session end</b> queues new facts. A journal job runs every 15 minutes and feeds the next brief.</li>
+      <li><b>Handoff records</b> move work between sessions, agents and machines</li>
+      <li><b>Decision register and ADRs</b> hold what the owner settled and why</li></ul></section>
+    <section><h3>What runs in the background</h3><ul>
+      <li><b>Services:</b> T3 Code, embedding gateway, MCP servers, <code>hq</code> command</li>
+      <li><b>Each night:</b> systems-scribe updates state pages</li>
+      <li><b>Wiki compile and monthly upkeep</b> <span class="tag off">HELD</span> until the owner confirms the test cases</li>
+      <li><b>Upstream sync:</b> prepares updates, never deploys them</li></ul></section>
+  </div>
+</section>
+</main>
+</div>
+
+</body>
+</html>

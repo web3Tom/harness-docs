@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-sidebar data-astro-cid-ofjtdp7h><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Architecture overview | Agent Harness</title><link rel="canonical" href="https://web3tom.github.io/harness-docs/architecture/overview/"/><link rel="sitemap" href="/harness-docs/sitemap-index.xml"/><link rel="shortcut icon" href="/harness-docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Architecture overview"/><meta property="og:type" content="article"/><meta property="og:url" content="https://web3tom.github.io/harness-docs/architecture/overview/"/><meta property="og:locale" content="en"/><meta property="og:description" content="The parts of the harness, what each one is responsible for and what depends on what."/><meta property="og:site_name" content="Agent Harness"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="The parts of the harness, what each one is responsible for and what depends on what."/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/harness-docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/harness-docs/_astro/common.Dj5sJ52L.css"><script type="module" src="/harness-docs/_astro/page.DAczVPFL.js"></script></head><body data-astro-cid-ofjtdp7h><a class="sl-skip-link" href="#_top" data-astro-cid-o76wtqtk>Skip to content</a><div class="page sl-flex" data-astro-cid-ip224ra5><header class="header" data-astro-cid-ip224ra5><div class="header" data-astro-cid-pvemxd5x><div class="title-wrapper sl-flex" data-astro-cid-pvemxd5x><a href="/harness-docs/" class="site-title sl-flex" data-astro-cid-sjcqhpgv><span translate="no" data-astro-cid-sjcqhpgv>Agent Harness</span></a></div><div class="sl-flex print:hidden" data-astro-cid-pvemxd5x><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-qxc54w2q="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-qxc54w2q><svg data-astro-cid-qxc54w2q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-qxc54w2q>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-qxc54w2q><kbd data-astro-cid-qxc54w2q>Ctrl</kbd><kbd data-astro-cid-qxc54w2q>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-qxc54w2q><div class="dialog-frame sl-flex" data-astro-cid-qxc54w2q><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-qxc54w2q>Cancel</button><div class="search-container" data-astro-cid-qxc54w2q><div id="starlight__search" data-astro-cid-qxc54w2q></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/harness-docs/_astro/Search.astro_astro_type_script_index_0_lang.wZ5lAOtT.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-pvemxd5x><div class="sl-flex social-icons" data-astro-cid-pvemxd5x></div><starlight-theme-select data-astro-cid-pfsfgek3="true"><label style="--sl-select-width: 6.25em" data-astro-cid-g6h5tdo4><span class="sr-only" data-astro-cid-g6h5tdo4>Select theme</span><span class="icon label-icon" data-astro-cid-g6h5tdo4><svg class="sl-theme-icon-dark" data-astro-cid-pfsfgek3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-pfsfgek3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-pfsfgek3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-g6h5tdo4><option value="dark" data-astro-cid-g6h5tdo4>Dark</option><option value="light" data-astro-cid-g6h5tdo4>Light</option><option value="auto" selected data-astro-cid-g6h5tdo4>Auto</option></select><svg class="icon caret" data-astro-cid-g6h5tdo4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-ip224ra5><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-gwo3fizf><svg class="open-menu" data-astro-cid-gwo3fizf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-gwo3fizf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-gwo3fizf>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-ip224ra5="true"><div class="sidebar-content sl-flex" data-astro-cid-ip224ra5><sl-sidebar-state-persist data-hash="175jj4d" data-astro-cid-fe77hsuu="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-4tpyktlc><li data-astro-cid-4tpyktlc><a href="/harness-docs/" class="large" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Start here</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/system-map/" class="large" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>System map</span></a></li><li data-astro-cid-4tpyktlc><details open data-astro-cid-4tpyktlc><summary data-astro-cid-4tpyktlc><span class="group-label" data-astro-cid-4tpyktlc><span class="large" data-astro-cid-4tpyktlc>Architecture</span></span><svg class="caret" data-astro-cid-4tpyktlc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-brpt2qf4><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-4tpyktlc><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/overview/" aria-current="page" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Architecture overview</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/principles/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Principles</span></a></li><li data-astro-cid-4tpyktlc><details open data-astro-cid-4tpyktlc><summary data-astro-cid-4tpyktlc><span class="group-label" data-astro-cid-4tpyktlc><span class="large" data-astro-cid-4tpyktlc>Domains</span></span><svg class="caret" data-astro-cid-4tpyktlc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-brpt2qf4><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-4tpyktlc><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/domains/agent-loop/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Agent loop</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/domains/orchestration/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Orchestration</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/domains/memory-and-context/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Memory and context</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/domains/extensibility/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Extensibility</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/domains/tools-and-actions/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Tools and actions</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/domains/llm-integration/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Model access</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/domains/safety-and-permissions/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Safety and permissions</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/architecture/domains/observability/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Observability</span></a></li></ul></details></li></ul></details></li><li data-astro-cid-4tpyktlc><details open data-astro-cid-4tpyktlc><summary data-astro-cid-4tpyktlc><span class="group-label" data-astro-cid-4tpyktlc><span class="large" data-astro-cid-4tpyktlc>How work runs</span></span><svg class="caret" data-astro-cid-4tpyktlc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-brpt2qf4><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-4tpyktlc><li data-astro-cid-4tpyktlc><a href="/harness-docs/workflow/routes/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Routes</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/workflow/stages/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Stages</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/workflow/agents/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Agents</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/workflow/approvals/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Approvals</span></a></li></ul></details></li><li data-astro-cid-4tpyktlc><details open data-astro-cid-4tpyktlc><summary data-astro-cid-4tpyktlc><span class="group-label" data-astro-cid-4tpyktlc><span class="large" data-astro-cid-4tpyktlc>Governance</span></span><svg class="caret" data-astro-cid-4tpyktlc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-brpt2qf4><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-4tpyktlc><li data-astro-cid-4tpyktlc><a href="/harness-docs/governance/standards/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Standards</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/governance/decisions/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Decisions</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/governance/documentation/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Documentation ownership</span></a></li></ul></details></li><li data-astro-cid-4tpyktlc><details open data-astro-cid-4tpyktlc><summary data-astro-cid-4tpyktlc><span class="group-label" data-astro-cid-4tpyktlc><span class="large" data-astro-cid-4tpyktlc>Reference</span></span><svg class="caret" data-astro-cid-4tpyktlc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-brpt2qf4><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-4tpyktlc><li data-astro-cid-4tpyktlc><a href="/harness-docs/reference/repositories/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Repositories</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/reference/glossary/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Glossary</span></a></li><li data-astro-cid-4tpyktlc><a href="/harness-docs/reference/hosting/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Publishing</span></a></li></ul></details></li><li data-astro-cid-4tpyktlc><details open data-astro-cid-4tpyktlc><summary data-astro-cid-4tpyktlc><span class="group-label" data-astro-cid-4tpyktlc><span class="large" data-astro-cid-4tpyktlc>Contribute</span></span><svg class="caret" data-astro-cid-4tpyktlc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-brpt2qf4><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-4tpyktlc><li data-astro-cid-4tpyktlc><a href="/harness-docs/guides/writing-docs/" data-astro-cid-4tpyktlc><span data-astro-cid-4tpyktlc>Writing docs</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-or6ih5jq><div class="social-icons" data-astro-cid-or6ih5jq></div><starlight-theme-select data-astro-cid-pfsfgek3="true"><label style="--sl-select-width: 6.25em" data-astro-cid-g6h5tdo4><span class="sr-only" data-astro-cid-g6h5tdo4>Select theme</span><span class="icon label-icon" data-astro-cid-g6h5tdo4><svg class="sl-theme-icon-dark" data-astro-cid-pfsfgek3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-pfsfgek3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-pfsfgek3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-g6h5tdo4><option value="dark" data-astro-cid-g6h5tdo4>Dark</option><option value="light" data-astro-cid-g6h5tdo4>Light</option><option value="auto" selected data-astro-cid-g6h5tdo4>Auto</option></select><svg class="icon caret" data-astro-cid-g6h5tdo4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-ip224ra5><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-nojvnngj><div class="main-pane" data-astro-cid-nojvnngj><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-ofjtdp7h><div class="content-panel" data-astro-cid-m2efigls><div class="sl-container" data-astro-cid-m2efigls><h1 id="_top" data-astro-cid-rksgoj3f>Architecture overview</h1></div></div><div class="content-panel" data-astro-cid-m2efigls><div class="sl-container" data-astro-cid-m2efigls><div class="sl-markdown-content">
+<p>The harness has three levels.
+A <strong>session</strong> handles one request.
+The <strong>running harness</strong> is what every session loads or calls: instructions, memory, tools and knowledge.
+The <strong>source</strong> is where all of that is written, reviewed and versioned.</p>
+<figure class="ds-figure not-content" style="--dg-min:900px" data-diagram><div class="ds-figure__canvas" tabindex="0" role="group" aria-label="Harness ecosystem (scrolls sideways on narrow screens)"><svg role="img" aria-labelledby="dg-ecosystem-t dg-ecosystem-s" class="ls" viewBox="0 0 1192 624" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ls-a" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="head" d="M0,0.5 L8,4 L0,7.5 Z"/></marker>
+    <marker id="ls-main" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="head main" d="M0,0.5 L8,4 L0,7.5 Z"/></marker>
+  </defs>
+  <rect class="lane" x="16" y="16" width="908" height="160" rx="14"/>
+  <rect class="badge blue" x="40" y="52" width="28" height="28" rx="8"/><text class="badge-t" x="54" y="71" text-anchor="middle">S</text>
+  <text class="lane-name" x="40" y="106">Session</text><text class="lane-sub" x="40" y="124">where one request</text><text class="lane-sub" x="40" y="140">is handled</text>
+  <rect class="lane" x="16" y="216" width="1160" height="160" rx="14"/>
+  <rect class="badge" x="40" y="252" width="28" height="28" rx="8"/><text class="badge-t" x="54" y="271" text-anchor="middle">R</text>
+  <text class="lane-name" x="40" y="306">Running harness</text><text class="lane-sub" x="40" y="324">loaded or called</text><text class="lane-sub" x="40" y="340">by every session</text>
+  <rect class="lane" x="16" y="416" width="676" height="160" rx="14"/>
+  <rect class="badge" x="40" y="452" width="28" height="28" rx="8"/><text class="badge-t" x="54" y="471" text-anchor="middle">V</text>
+  <text class="lane-name" x="40" y="506">Versioned source</text><text class="lane-sub" x="40" y="524">one repository</text><text class="lane-sub" x="40" y="540">for each part</text>
+  <text class="lane-sub" x="948" y="32">Outside the harness</text>
+  <path class="edge main" d="M440,96 H478" marker-end="url(#ls-main)"/>
+  <path class="edge main" d="M672,96 H710" marker-end="url(#ls-main)"/>
+  <path class="edge" d="M904,96 H942" marker-end="url(#ls-a)"/>
+  <path class="edge" d="M344,240 V204 Q344,196 352,196 H752 Q760,196 760,188 V154" marker-end="url(#ls-a)"/>
+  <path class="edge" d="M576,240 V212 Q576,204 584,204 H776 Q784,204 784,196 V154" marker-end="url(#ls-a)"/>
+  <path class="edge" d="M816,152 V238" marker-end="url(#ls-a)"/>
+  <path class="edge" d="M856,152 V196 Q856,204 864,204 H1032 Q1040,204 1040,212 V238" marker-end="url(#ls-a)"/>
+  <path class="edge" d="M344,440 V354" marker-end="url(#ls-a)"/>
+  <path class="edge" d="M440,496 H478" marker-end="url(#ls-a)"/>
+  <path class="edge" d="M576,440 V354" marker-end="url(#ls-a)"/>
+  <path class="edge" d="M632,440 V404 Q632,396 640,396 H808 Q816,396 816,388 V354" marker-end="url(#ls-a)"/>
+  <text class="elabel" x="356" y="190">loaded at start</text>
+  <text class="elabel" x="828" y="190">calls</text>
+  <text class="elabel" x="868" y="198">reads and drafts</text>
+  <text class="elabel" x="356" y="406">standards, checks</text>
+  <text class="elabel" x="588" y="406">code</text>
+  <a href="/harness-docs/workflow/approvals/"><rect class="card person" x="248" y="40" width="192" height="112" rx="10"/>
+    <circle class="per" cx="267" cy="61" r="3"/><text class="kind" x="276" y="65">Person</text>
+    <text class="name" x="264" y="91">Owner</text>
+    <text class="sub" x="264" y="113">Asks, decides,</text><text class="sub" x="264" y="131">approves</text></a>
+  <a href="/harness-docs/architecture/domains/orchestration/"><rect class="card" x="480" y="40" width="192" height="112" rx="10"/>
+    <circle class="svc" cx="499" cy="61" r="3"/><text class="kind" x="508" y="65">Service</text>
+    <text class="name" x="496" y="91">T3 Code</text>
+    <text class="sub" x="496" y="113">Starts sessions, adds</text><text class="sub" x="496" y="131">the router’s hint</text></a>
+  <a href="/harness-docs/architecture/domains/agent-loop/"><rect class="card focal" x="712" y="40" width="192" height="112" rx="10"/>
+    <circle class="svc" cx="731" cy="61" r="3"/><text class="kind" x="740" y="65">Service</text>
+    <text class="name" x="728" y="91">Agent runtimes</text>
+    <text class="sub" x="728" y="113">Chief of Staff and</text><text class="sub" x="728" y="131">six specialists</text></a>
+  <a href="/harness-docs/architecture/domains/llm-integration/"><rect class="card" x="944" y="40" width="192" height="112" rx="10"/>
+    <circle class="ext" cx="963" cy="61" r="3"/><text class="kind" x="972" y="65">External service</text>
+    <text class="name" x="960" y="91">Model providers</text>
+    <text class="sub" x="960" y="113">Subscriptions and</text><text class="sub" x="960" y="131">one embedding API</text></a>
+  <a href="/harness-docs/architecture/domains/extensibility/"><path class="card" d="M258,232 H310 Q318,232 321,237 L323,240 H430 Q440,240 440,250 V342 Q440,352 430,352 H258 Q248,352 248,342 V242 Q248,232 258,232 Z"/>
+    <circle class="store" cx="267" cy="261" r="3"/><text class="kind" x="276" y="265">Store</text>
+    <text class="name" x="264" y="291">Shared instructions</text>
+    <text class="sub" x="264" y="313">Profile, rules, roles,</text><text class="sub" x="264" y="331">skills</text></a>
+  <a href="/harness-docs/architecture/domains/memory-and-context/"><rect class="card" x="480" y="240" width="192" height="112" rx="10"/>
+    <circle class="svc" cx="499" cy="261" r="3"/><text class="kind" x="508" y="265">Service</text>
+    <text class="name" x="496" y="291">Shared memory</text>
+    <text class="sub" x="496" y="313">Facts, session journal,</text><text class="sub" x="496" y="331">start-up brief</text></a>
+  <a href="/harness-docs/architecture/domains/tools-and-actions/"><rect class="card" x="712" y="240" width="192" height="112" rx="10"/>
+    <circle class="svc" cx="731" cy="261" r="3"/><text class="kind" x="740" y="265">Service</text>
+    <text class="name" x="728" y="291">Tools</text>
+    <text class="sub" x="728" y="313">Desktop control, voice,</text><text class="sub" x="728" y="331">MCP servers</text></a>
+  <a href="/harness-docs/architecture/overview/#the-knowledge-wiki"><path class="card" d="M954,232 H1006 Q1014,232 1017,237 L1019,240 H1126 Q1136,240 1136,250 V342 Q1136,352 1126,352 H954 Q944,352 944,342 V242 Q944,232 954,232 Z"/>
+    <circle class="store" cx="963" cy="261" r="3"/><text class="kind" x="972" y="265">Store</text>
+    <text class="name" x="960" y="291">Knowledge wiki</text>
+    <text class="sub" x="960" y="313">Published knowledge,</text><text class="sub" x="960" y="331">system state</text></a>
+  <a href="/harness-docs/reference/repositories/"><path class="card focal" d="M258,432 H310 Q318,432 321,437 L323,440 H430 Q440,440 440,450 V542 Q440,552 430,552 H258 Q248,552 248,542 V442 Q248,432 258,432 Z"/>
+    <circle class="store" cx="267" cy="461" r="3"/><text class="kind" x="276" y="465">Store</text>
+    <text class="name" x="264" y="491">Harness Core</text>
+    <text class="sub" x="264" y="513">Standards, decisions,</text><text class="sub" x="264" y="531">validators, templates</text></a>
+  <a href="/harness-docs/reference/repositories/"><path class="card" d="M490,432 H542 Q550,432 553,437 L555,440 H662 Q672,440 672,450 V542 Q672,552 662,552 H490 Q480,552 480,542 V442 Q480,432 490,432 Z"/>
+    <circle class="store" cx="499" cy="461" r="3"/><text class="kind" x="508" y="465">Store</text>
+    <text class="name" x="496" y="491">Component repos</text>
+    <text class="sub" x="496" y="513">Memory, tools, gateway,</text><text class="sub" x="496" y="531">router, guards</text></a>
+  <circle class="svc" cx="712" cy="600" r="3"/><text class="leg" x="722" y="604">Service</text>
+  <circle class="store" cx="784" cy="600" r="3"/><text class="leg" x="794" y="604">Store (tabbed card)</text>
+  <circle class="ext" cx="916" cy="600" r="3"/><text class="leg" x="926" y="604">External</text>
+  <circle class="per" cx="988" cy="600" r="3"/><text class="leg" x="998" y="604">Person</text>
+  <path class="edge main" d="M1052,600 H1076"/><text class="leg" x="1084" y="604">A request’s path</text>
+</svg>
+</div><div class="ds-figure__bar"><figcaption><span class="ds-figure__type">System landscape</span><strong id="dg-ecosystem-t">Harness ecosystem.</strong> <span id="dg-ecosystem-s">A session runs on top of a shared running harness, and the running harness comes from versioned source. Select a card to read about that part.</span></figcaption></div><details><summary>Text version of this diagram</summary><div class="sl-markdown-content"><ol><li>The <strong>owner</strong> asks for something in <strong>T3 Code</strong>, which starts a session and adds the router’s hint.</li><li>An <strong>agent runtime</strong> handles the request. The main agent acts as Chief of Staff and can brief six specialists.</li><li>The runtime calls <strong>model providers</strong>, which are outside the harness.</li><li>At the start, every session loads the <strong>shared instructions</strong> and a brief from <strong>shared memory</strong>.</li><li>During the work it calls <strong>tools</strong>, and reads from or drafts for the <strong>knowledge wiki</strong>.</li><li><strong>Harness Core</strong> sets the standards for the shared instructions and checks them. It also gives the <strong>component repositories</strong> their standards.</li><li>The component repositories hold the code for memory and tools.</li></ol></div></details></figure><script type="module">function e(e){let t=-1;for(let n of e.querySelectorAll(`[data-step]`))t=Math.max(t,+n.dataset.step);return t+1}function t(t){return+e(t)+1.4}function n(e,t){for(let n of e.querySelectorAll(`[data-alt]`))n.classList.toggle(`is-queued`,t!==null);for(let n of e.querySelectorAll(`[data-step]`)){if(n.classList.remove(`is-queued`,`is-active`,`is-done`),n.style.removeProperty(`--p`),t===null)continue;let e=+n.dataset.step;t<e?n.classList.add(`is-queued`):t<e+.8?(n.classList.add(`is-active`),n.style.setProperty(`--p`,(Math.round((t-e)/.8*400)/400).toString())):n.classList.add(`is-done`)}}for(let r of document.querySelectorAll(`[data-diagram]`)){let i=r.querySelector(`[data-play]`),a=r.querySelector(`.ds-figure__canvas > svg`);if(!i||!a)continue;let o=matchMedia(`(prefers-reduced-motion: reduce)`),s=0,c=-1,l=()=>{cancelAnimationFrame(s),c=-1,n(a,null),i.textContent=o.matches?`Step through`:`Play trace`};i.hidden=!1,l(),i.addEventListener(`click`,()=>{if(o.matches){if((c+=1)>=e(a))return l();n(a,+c+.4),i.textContent=`Step ${c+1} of ${e(a)}`;return}if(i.textContent===`Stop`)return l();let r=performance.now(),u=t(a);i.textContent=`Stop`;let d=e=>{let t=(e-r)/1e3;if(t>=u)return l();n(a,t),s=requestAnimationFrame(d)};s=requestAnimationFrame(d)})}</script>
+<div class="sl-heading-wrapper level-h2"><h2 id="eight-domains">Eight domains</h2><a class="sl-anchor-link" href="#eight-domains"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Eight domains”</span></a></div>
+<p>Each domain has one responsibility and one page.
+The last column names the main relationships, not every one.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Responsible for</th>
+<th>Relies mainly on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/harness-docs/architecture/domains/agent-loop/">Agent loop</a></td>
+<td>Running a session: the coding agents and the hooks around each turn</td>
+<td>Model access, extensibility, memory</td>
+</tr>
+<tr>
+<td><a href="/harness-docs/architecture/domains/orchestration/">Orchestration</a></td>
+<td>Deciding who does what, and combining the results</td>
+<td>Agent loop, extensibility</td>
+</tr>
+<tr>
+<td><a href="/harness-docs/architecture/domains/memory-and-context/">Memory and context</a></td>
+<td>What agents know when they start, and what they keep</td>
+<td>Model access, for embeddings and fact extraction</td>
+</tr>
+<tr>
+<td><a href="/harness-docs/architecture/domains/extensibility/">Extensibility</a></td>
+<td>Skills, commands, roles and templates</td>
+<td>Nothing else in the harness</td>
+</tr>
+<tr>
+<td><a href="/harness-docs/architecture/domains/tools-and-actions/">Tools and actions</a></td>
+<td>Acting on the machine: desktop control, voice, MCP servers</td>
+<td>Safety and permissions</td>
+</tr>
+<tr>
+<td><a href="/harness-docs/architecture/domains/llm-integration/">Model access</a></td>
+<td>Providers, model choice and the embedding gateway</td>
+<td>External providers</td>
+</tr>
+<tr>
+<td><a href="/harness-docs/architecture/domains/safety-and-permissions/">Safety and permissions</a></td>
+<td>Guards, commit checks and secrets handling</td>
+<td>Agent loop, which runs the guards</td>
+</tr>
+<tr>
+<td><a href="/harness-docs/architecture/domains/observability/">Observability</a></td>
+<td>Showing what the harness is and whether the picture is still true</td>
+<td>Reads every other domain, changes none</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="three-boundaries-that-explain-most-of-the-design">Three boundaries that explain most of the design</h2><a class="sl-anchor-link" href="#three-boundaries-that-explain-most-of-the-design"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Three boundaries that explain most of the design”</span></a></div>
+<p><strong>Instructions and code are different kinds of control.</strong>
+Most limits are instructions an agent follows.
+A few are code that stops an action.
+<a href="/harness-docs/governance/standards/">Standards</a> says which is which, because treating the first as the second would be a false promise.</p>
+<p><strong>A check never grants permission.</strong>
+Validators report. Only the owner, or a rule the owner accepted, allows an action.
+See <a href="/harness-docs/workflow/approvals/">approvals</a>.</p>
+<p><strong>Shared core, independent components.</strong>
+Harness Core holds what applies everywhere.
+Each component with code of its own has its own repository, documents and tests.
+See <a href="/harness-docs/reference/repositories/">repositories</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-knowledge-wiki">The knowledge wiki</h2><a class="sl-anchor-link" href="#the-knowledge-wiki"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The knowledge wiki”</span></a></div>
+<p>The wiki is a separate system beside the harness.
+It holds what is true about the owner’s world and the current state of the machine.
+The harness reads it, drafts for it and has no authority over it.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capture outside material: papers, posts, repositories</td>
+<td>Capture tools</td>
+</tr>
+<tr>
+<td>Draft a page with a source for each claim</td>
+<td>An agent</td>
+</tr>
+<tr>
+<td>Check format, links and secrets</td>
+<td>A command</td>
+</tr>
+<tr>
+<td>Accept, send back once or drop the draft</td>
+<td>A second agent with a fresh context</td>
+</tr>
+<tr>
+<td>Publish knowledge pages, marked as not yet verified</td>
+<td>A command</td>
+</tr>
+<tr>
+<td>Verify knowledge, and sign pages about people, assets and analyses</td>
+<td>The owner</td>
+</tr>
+</tbody>
+</table>
+<p>Design records stay with the code they govern.
+The wiki records the live state that results from them.</p></div><footer class="sl-flex" data-astro-cid-rrd44eka><div class="meta sl-flex" data-astro-cid-rrd44eka><p>Last updated: <time datetime="2026-12-23T00:00:00.000Z">Dec 23, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-rd3spmu4><a href="/harness-docs/system-map/" rel="prev" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-rd3spmu4>Previous<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>System map</span></span></a><a href="/harness-docs/architecture/principles/" rel="next" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-rd3spmu4>Next<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Principles</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

@@ -178,7 +178,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
 <div class="top">
   <div>
     <h1>How the agent operating system works</h1>
-    <p>One request, from the owner’s prompt to a checked result. Read down. As configured on <time datetime="2026-12-22" id="snap">2026-12-22</time>.</p>
+    <p>One request, from the owner’s prompt to a checked result. Read down. As configured on <time datetime="2026-12-23" id="snap">2026-12-23</time>.</p>
   </div>
   <ul class="legend" aria-label="Legend">
     <li><i class="sw a"></i>An agent does it</li>
@@ -254,7 +254,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
 
 <section class="g row who" aria-label="Who does it">
   <div class="lab" style="grid-row:1/4"><a class="doc" target="_top" href="../workflow/agents/">Who does it</a> <small>A brief goes down with scope, authority and checks. Evidence comes back up.</small></div>
-  <div class="bar lead" style="grid-column:2/9;grid-row:1"><b>Chief of Staff</b> leads every stage, briefs each specialist, re-runs their checks and integrates one result at a time. Small tasks stay here.</div>
+  <div class="bar lead" style="grid-column:2/9;grid-row:1"><b>Chief of Staff</b> leads every stage, briefs each specialist, re-runs their checks and integrates one result at a time. Small tasks stay here. Its substantive replies name the stage and the next decision.</div>
   <div class="bar work" style="grid-column:2/4;grid-row:2"><b>researcher</b> gathers cited evidence. Read-only.</div>
   <div class="bar work" style="grid-column:5;grid-row:2/4"><b>engineer</b> builds and tests, only in assigned paths. Parallel tickets each get a worktree.</div>
   <div class="bar work" style="grid-column:6;grid-row:2"><b>qa-engineer</b> uses the real app, for large or risky changes</div>
@@ -269,7 +269,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
   <div class="lab">Skills opened<small>Read before the stage starts</small></div>
   <div class="cell c2"><span class="sk">res-investigate</span><span>facts and history</span><span class="sk">eng-debug</span><span>hard bugs</span></div>
   <div class="cell c3"><span class="sk">eng-grill-me</span><span>rounds of questions until nothing is open</span></div>
-  <div class="cell c4"><span class="sk">eng-spec</span><span class="sk">eng-tickets</span><span class="sk">eng-eval</span><span>test cases before code </span></div>
+  <div class="cell c4"><span class="sk">eng-spec</span><span class="sk">eng-tickets</span><span class="sk">eng-eval</span><span>test cases before code</span></div>
   <div class="cell c5"><span class="sk">eng-build</span><span>feature, bug-fix or refactoring playbook</span><span class="sk">eng-test</span><span>fail first, then pass</span></div>
   <div class="cell c6"><span class="sk">eng-test</span><span>on the real surface</span><span class="sk">eng-review</span><span>standards, spec, security</span></div>
   <div class="cell c7"><span class="sk">doc-developer-<wbr>documentation</span><span class="sk">eng-ship</span><span>commit, PR, merge, close</span></div>
@@ -288,12 +288,12 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
 </section>
 
 <section class="g row" aria-label="Owner decisions">
-  <div class="lab"><a class="doc" target="_top" href="../workflow/approvals/">Owner decides</a> <small>No answer means that action waits </small></div>
+  <div class="lab"><a class="doc" target="_top" href="../workflow/approvals/">Owner decides</a> <small>No answer means that action waits</small></div>
   <div class="dec c2">Whether anything changes as a result</div>
-  <div class="dec c3">Each round of questions, the whole design, every ADR</div>
-  <div class="dec c4">Test boundaries, the ticket split, every tracker write</div>
+  <div class="dec c3">Each round of questions, the whole design with its test boundaries, every ADR</div>
+  <div class="dec c4">The spec, the ticket split, every tracker write</div>
   <div class="dec c5"><b>Permission to build.</b> Approving a plan does not grant it.</div>
-  <div class="dec none c6">Nothing, unless scope or access is missing</div>
+  <div class="dec none c6">Nothing, unless scope or access is missing, or a blocker survives two repairs</div>
   <div class="dec c7"><b>Push, PR and merge.</b> One never implies the next.</div>
   <div class="dec c8">Which proposals to apply</div>
 </section>
@@ -303,7 +303,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
   <div class="ver c2">Claims trace to a primary source</div>
   <div class="ver c3">No open question is left</div>
   <div class="ver c4">Slices can be tested alone, blockers named</div>
-  <div class="ver c5">Each piece passes before the next begins</div>
+  <div class="ver c5">A tracked ticket passes the start check first. Each piece passes before the next begins</div>
   <div class="ver c6">No critical or high finding is open</div>
   <div class="ver c7">Hooks pass. The full branch is reviewed.</div>
   <div class="ver c8">The lesson will outlast this session</div>
@@ -313,7 +313,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
   <div class="lab">Planned<small>Not running today</small></div>
   <div class="plan" style="grid-column:2/5"><b>Router in charge.</b> It would choose the route, keep durable jobs and enforce stop controls. Design accepted.</div>
   <div class="plan" style="grid-column:5/8"><b>Software factory.</b> T3 Code Workflows would run build, debug, verify and document. Proposed, no proof of concept yet.</div>
-  <div class="plan" style="grid-column:8"><b>Behavior tests</b> for these stages. Paused.</div>
+  <div class="plan" style="grid-column:8"><b>Behavior tests</b> for these stages. Cases drafted, runs paused.</div>
 </section>
 
 </div>
@@ -348,7 +348,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
       <li><b>Writes to protected backups</b></li>
       <li><b>Bad commits:</b> hooks in the harness and wiki repositories</li>
       <li><b>Unsigned wiki pages:</b> the owner’s approval is tied to the exact content</li>
-      <li><b>Validators</b> check placement, skills and issue plans. They report and never approve.</li>
+      <li><b>Validators</b> check placement, skills, issue plans and ticket starts. They report and never approve.</li>
       <li><b>Automatic checkpoint push</b> <span class="tag off">OFF</span> timers disabled</li></ul>
       <p class="foot">Coverage differs by runtime. Every other gate here is an instruction the agent must follow.</p></section>
     <section><h3><a class="doc" target="_top" href="../architecture/domains/memory-and-context/">What carries over</a> </h3><ul>

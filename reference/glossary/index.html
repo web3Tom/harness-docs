@@ -80,6 +80,14 @@
 <td>The main agent in a session, responsible for the result. See <a href="/harness-docs/workflow/agents/">agents</a></td>
 </tr>
 <tr>
+<td>Claim</td>
+<td>A record of which worker has a ticket, and until when. See <a href="/harness-docs/workflow/stages/#from-ticket-to-work">how work is tracked</a></td>
+</tr>
+<tr>
+<td>CLI</td>
+<td>Command-line interface: a program used by typing commands in a terminal</td>
+</tr>
+<tr>
 <td>Component</td>
 <td>A part of the harness with its own repository</td>
 </tr>
@@ -94,6 +102,10 @@
 <tr>
 <td>Embedding</td>
 <td>A list of numbers that represents the meaning of a text, used for search</td>
+</tr>
+<tr>
+<td>Epic</td>
+<td>A spec with linked tickets</td>
 </tr>
 <tr>
 <td>Gate</td>
@@ -120,6 +132,10 @@
 <td>A small program a runtime starts at a fixed moment, such as before a command</td>
 </tr>
 <tr>
+<td>Issue planner</td>
+<td>The offline CLI that checks draft issues, lists the changes they would need and reports whether a ticket can start</td>
+</tr>
+<tr>
 <td>Journal</td>
 <td>The private, searchable record of past sessions</td>
 </tr>
@@ -128,16 +144,20 @@
 <td>Model Context Protocol, a common way to connect agents to tools</td>
 </tr>
 <tr>
+<td>Offline CLI</td>
+<td>A command that works only from the input it is given and the local machine. It contacts no online service, so it can report on issues but cannot change them</td>
+</tr>
+<tr>
 <td>Owner</td>
 <td>The person the harness works for, and the only source of approval</td>
 </tr>
 <tr>
 <td>Profile</td>
-<td>The shared instructions every runtime loads</td>
+<td>The shared instructions every session loads, whatever the job. See <a href="/harness-docs/workflow/agents/#profile-or-role">profile or role</a></td>
 </tr>
 <tr>
 <td>Role</td>
-<td>The definition of one specialist</td>
+<td>The job description of one specialist, used only when that specialist is briefed</td>
 </tr>
 <tr>
 <td>Route</td>
@@ -164,12 +184,28 @@
 <td>A piece of a feature that works and can be tested by itself</td>
 </tr>
 <tr>
+<td>Spec</td>
+<td>The agreed description of what will be built and how it is tested, kept in one issue</td>
+</tr>
+<tr>
 <td>Specialist</td>
 <td>A focused agent the Chief of Staff can brief</td>
 </tr>
 <tr>
 <td>Stage</td>
 <td>One step of delivery work. See <a href="/harness-docs/workflow/stages/">stages</a></td>
+</tr>
+<tr>
+<td>Status update</td>
+<td>A change to an issue’s status or blocked label, not a message. See <a href="/harness-docs/workflow/stages/#status-updates">status updates</a></td>
+</tr>
+<tr>
+<td>Ticket</td>
+<td>An issue for one slice of work</td>
+</tr>
+<tr>
+<td>Tracker</td>
+<td>The issue list that holds planned work for every harness component. See <a href="/harness-docs/workflow/stages/#how-work-is-tracked">how work is tracked</a></td>
 </tr>
 <tr>
 <td>Validator</td>

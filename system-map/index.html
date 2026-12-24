@@ -7,7 +7,7 @@
 			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
 	})();
-</script><link rel="stylesheet" href="/harness-docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/harness-docs/_astro/common.Dj5sJ52L.css"><script type="module" src="/harness-docs/_astro/page.DAczVPFL.js"></script><style>.map[data-astro-cid-ihyf5f6q]{border:1px solid var(--ds-border);border-radius:var(--ds-radius);overflow:auto}iframe[data-astro-cid-ihyf5f6q]{transform-origin:0 0;border:0;max-width:none;display:block}
+</script><link rel="stylesheet" href="/harness-docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/harness-docs/_astro/common.1HvHP7QU.css"><script type="module" src="/harness-docs/_astro/page.DAczVPFL.js"></script><style>.map[data-astro-cid-ihyf5f6q]{border:1px solid var(--ds-border);border-radius:var(--ds-radius);overflow:auto}iframe[data-astro-cid-ihyf5f6q]{transform-origin:0 0;border:0;max-width:none;display:block}
 </style></head><body data-astro-cid-ofjtdp7h><a class="sl-skip-link" href="#_top" data-astro-cid-o76wtqtk>Skip to content</a><div class="page sl-flex" data-astro-cid-ip224ra5><header class="header" data-astro-cid-ip224ra5><div class="header" data-astro-cid-pvemxd5x><div class="title-wrapper sl-flex" data-astro-cid-pvemxd5x><a href="/harness-docs/" class="site-title sl-flex" data-astro-cid-sjcqhpgv><span translate="no" data-astro-cid-sjcqhpgv>Agent Harness</span></a></div><div class="sl-flex print:hidden" data-astro-cid-pvemxd5x><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-qxc54w2q="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-qxc54w2q><svg data-astro-cid-qxc54w2q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-qxc54w2q>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-qxc54w2q><kbd data-astro-cid-qxc54w2q>Ctrl</kbd><kbd data-astro-cid-qxc54w2q>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-qxc54w2q><div class="dialog-frame sl-flex" data-astro-cid-qxc54w2q><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-qxc54w2q>Cancel</button><div class="search-container" data-astro-cid-qxc54w2q><div id="starlight__search" data-astro-cid-qxc54w2q></div></div></div></dialog></site-search><script>
 	(() => {
 		const openBtn = document.querySelector('button[data-open-modal]');
@@ -63,10 +63,10 @@ Read it from top to bottom. Underlined labels link to the page that explains tha
 <div class="sl-heading-wrapper level-h2"><h2 id="the-map-in-words">The map in words</h2><a class="sl-anchor-link" href="#the-map-in-words"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The map in words”</span></a></div>
 <ol>
 <li>The owner asks for something in T3 Code. The <a href="/harness-docs/architecture/domains/orchestration/">router</a> adds a hint about the path, and nothing depends on it.</li>
-<li>The main agent, acting as <a href="/harness-docs/workflow/agents/">Chief of Staff</a>, settles the target, the goal, the authority and the proof of done.</li>
+<li>The <a href="/harness-docs/workflow/agents/#the-lead-session">lead session</a> settles the target, the goal, the authority and the proof of done.</li>
 <li>It picks the lightest <a href="/harness-docs/workflow/routes/">route</a> that fits. A direct answer ends there. Knowledge and machine work have their own lane.</li>
-<li>Delivery work passes through up to seven <a href="/harness-docs/workflow/stages/">stages</a>: Investigate, Design, Plan, Build, Verify, Document and ship, Reflect. A task uses only the stages it needs.</li>
-<li>At each stage the Chief of Staff opens the matching skill, can brief a specialist, and checks the result before moving on.</li>
+<li>Delivery work passes through up to seven <a href="/harness-docs/workflow/stages/">stages</a>: Investigate, Design, Plan, Build, Verify, Ship, Reflect. A task uses only the stages it needs.</li>
+<li>At each stage the lead session opens the matching skill and can brief a specialist. Evidence is checked before moving on.</li>
 <li>Some steps wait for the <a href="/harness-docs/workflow/approvals/">owner’s approval</a>. Approving one step never approves the next.</li>
 <li>Failed checks send the work back: from Verify to Build, from Build to Design or Investigate.</li>
 <li>Lessons from Reflect return as new requests.</li>
@@ -90,7 +90,7 @@ Read it from top to bottom. Underlined labels link to the page that explains tha
 <td><a href="/harness-docs/architecture/domains/agent-loop/">Agent loop</a></td>
 </tr>
 <tr>
-<td>Chief of Staff and specialists</td>
+<td>Lead session, Chief of Staff and specialists</td>
 <td><a href="/harness-docs/workflow/agents/">Agents</a></td>
 </tr>
 <tr>

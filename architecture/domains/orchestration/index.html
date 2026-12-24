@@ -7,7 +7,7 @@
 			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
 	})();
-</script><link rel="stylesheet" href="/harness-docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/harness-docs/_astro/common.Dj5sJ52L.css"><script type="module" src="/harness-docs/_astro/page.DAczVPFL.js"></script></head><body data-astro-cid-ofjtdp7h><a class="sl-skip-link" href="#_top" data-astro-cid-o76wtqtk>Skip to content</a><div class="page sl-flex" data-astro-cid-ip224ra5><header class="header" data-astro-cid-ip224ra5><div class="header" data-astro-cid-pvemxd5x><div class="title-wrapper sl-flex" data-astro-cid-pvemxd5x><a href="/harness-docs/" class="site-title sl-flex" data-astro-cid-sjcqhpgv><span translate="no" data-astro-cid-sjcqhpgv>Agent Harness</span></a></div><div class="sl-flex print:hidden" data-astro-cid-pvemxd5x><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-qxc54w2q="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-qxc54w2q><svg data-astro-cid-qxc54w2q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-qxc54w2q>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-qxc54w2q><kbd data-astro-cid-qxc54w2q>Ctrl</kbd><kbd data-astro-cid-qxc54w2q>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-qxc54w2q><div class="dialog-frame sl-flex" data-astro-cid-qxc54w2q><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-qxc54w2q>Cancel</button><div class="search-container" data-astro-cid-qxc54w2q><div id="starlight__search" data-astro-cid-qxc54w2q></div></div></div></dialog></site-search><script>
+</script><link rel="stylesheet" href="/harness-docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/harness-docs/_astro/common.1HvHP7QU.css"><script type="module" src="/harness-docs/_astro/page.DAczVPFL.js"></script></head><body data-astro-cid-ofjtdp7h><a class="sl-skip-link" href="#_top" data-astro-cid-o76wtqtk>Skip to content</a><div class="page sl-flex" data-astro-cid-ip224ra5><header class="header" data-astro-cid-ip224ra5><div class="header" data-astro-cid-pvemxd5x><div class="title-wrapper sl-flex" data-astro-cid-pvemxd5x><a href="/harness-docs/" class="site-title sl-flex" data-astro-cid-sjcqhpgv><span translate="no" data-astro-cid-sjcqhpgv>Agent Harness</span></a></div><div class="sl-flex print:hidden" data-astro-cid-pvemxd5x><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-qxc54w2q="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-qxc54w2q><svg data-astro-cid-qxc54w2q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-qxc54w2q>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-qxc54w2q><kbd data-astro-cid-qxc54w2q>Ctrl</kbd><kbd data-astro-cid-qxc54w2q>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-qxc54w2q><div class="dialog-frame sl-flex" data-astro-cid-qxc54w2q><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-qxc54w2q>Cancel</button><div class="search-container" data-astro-cid-qxc54w2q><div id="starlight__search" data-astro-cid-qxc54w2q></div></div></div></dialog></site-search><script>
 	(() => {
 		const openBtn = document.querySelector('button[data-open-modal]');
 		const shortcut = openBtn?.querySelector('kbd');
@@ -67,8 +67,13 @@
 </thead>
 <tbody>
 <tr>
-<td>Chief of Staff</td>
-<td>The main agent. Chooses the route, briefs specialists and integrates their work</td>
+<td>Lead session</td>
+<td>The session responsible for one piece of work. Chooses the route and briefs specialists. See <a href="/harness-docs/workflow/agents/#the-lead-session">agents</a></td>
+<td>Live</td>
+</tr>
+<tr>
+<td>Session roles</td>
+<td>Chief of Staff, Project Manager and side-chat helper. T3 Code tells a session which one it has</td>
 <td>Live</td>
 </tr>
 <tr>
@@ -105,14 +110,14 @@
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-router-today-and-later">The router today and later</h2><a class="sl-anchor-link" href="#the-router-today-and-later"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The router today and later”</span></a></div>
 <p>Today the router attaches a hint to a request.
-The Chief of Staff can ignore it, and nothing waits for it.</p>
+The lead session can ignore it, and nothing waits for it.</p>
 <p>The accepted design goes further.
 A small model would interpret the request, and ordinary code would then decide the path, role, skill and authority.
 Work with consequences would become a durable job with one controller, scoped approvals and stop controls that need no model.
 None of that is switched on.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="boundaries">Boundaries</h2><a class="sl-anchor-link" href="#boundaries"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Boundaries”</span></a></div>
 <ul>
-<li>A brief can pass on less authority than the Chief of Staff has, never more.</li>
+<li>A brief can pass on less authority than the session that sends it has, never more.</li>
 <li>No ticket is assigned automatically.</li>
 <li>Coupled work stays in order. Only independent work runs in parallel.</li>
 <li>Running sessions belongs to the <a href="/harness-docs/architecture/domains/agent-loop/">agent loop</a>.</li>

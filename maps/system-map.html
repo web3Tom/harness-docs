@@ -198,7 +198,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
   <div class="box adv next"><h3><a class="doc" target="_top" href="../architecture/domains/orchestration/">Router</a> <span class="tag adv">HINT ONLY</span> </h3><p>Suggests a path, role and skill. Grants nothing, blocks nothing.</p></div>
   <div class="box next"><h3>Agent runtime</h3><p>Claude Code, Codex or Antigravity</p></div>
   <div class="box next"><h3>Loaded at start</h3><p>Global profile, nearest <code>AGENTS.md</code>, memory brief</p></div>
-  <div class="box cos"><h3><a class="doc" target="_top" href="../workflow/agents/">1 Intake: Chief of Staff</a> </h3><p>The session the owner talks to. It settles the target, goal, authority and proof of done, then takes the lightest route that fits, and asks when the target is unclear. How-to questions go to <span class="sk">sdlc-help</span>.</p></div>
+  <div class="box cos"><h3><a class="doc" target="_top" href="../workflow/agents/">1 Intake: lead session</a> </h3><p>Settles the target, goal, authority and proof of done, then takes the lightest route that fits, and asks when the target is unclear. How-to questions go to <span class="sk">sdlc-help</span>.</p></div>
 </section>
 
 <svg width="1520" height="46" aria-hidden="true">
@@ -229,7 +229,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
   <div class="gw c4"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#4-plan">4 Plan</a> </h2><p>Write the spec, cut it into tickets</p></div><i class="dia"></i></div>
   <div class="gw c5"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#5-build">5 Build</a> </h2><p>Change one small piece at a time</p></div></div>
   <div class="gw c6"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#6-verify">6 Verify</a> </h2><p>Prove it, then review it</p></div><i class="dia chk"></i></div>
-  <div class="gw c7"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#7-document-and-ship">7 Document, ship</a> </h2><p>Update docs, commit, deliver</p></div><i class="dia"></i></div>
+  <div class="gw c7"><div class="stage"><h2><a class="doc" target="_top" href="../workflow/stages/#7-ship">7 Ship</a> </h2><p>Commit and deliver</p></div><i class="dia"></i></div>
   <div class="gw c8"><div class="stage last"><h2><a class="doc" target="_top" href="../workflow/stages/#8-reflect">8 Reflect</a> </h2><p>Improve the setup for next time</p></div></div>
 </section>
 
@@ -254,11 +254,11 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
 
 <section class="g row who" aria-label="Who does it">
   <div class="lab" style="grid-row:1/4"><a class="doc" target="_top" href="../workflow/agents/">Who does it</a> <small>A brief goes down with scope, authority and checks. Evidence comes back up.</small></div>
-  <div class="bar lead" style="grid-column:2/9;grid-row:1"><b>Chief of Staff</b> leads every stage, briefs each specialist, re-runs their checks and integrates one result at a time. Small tasks stay here. Its substantive replies name the stage and the next decision.</div>
+  <div class="bar lead" style="grid-column:2/9;grid-row:1"><b>Lead session</b> leads every stage, briefs each specialist, re-runs their checks and keeps small tasks. The authorized integrator combines one result at a time.</div>
   <div class="bar work" style="grid-column:2/4;grid-row:2"><b>researcher</b> gathers cited evidence. Read-only.</div>
   <div class="bar work" style="grid-column:5;grid-row:2/4"><b>engineer</b> builds and tests, only in assigned paths. Parallel tickets each get a worktree.</div>
   <div class="bar work" style="grid-column:6;grid-row:2"><b>qa-engineer</b> uses the real app, for large or risky changes</div>
-  <div class="bar work" style="grid-column:7;grid-row:2"><b>technical-writer</b> docs here, ADRs at any stage</div>
+  <div class="bar work" style="grid-column:7;grid-row:2"><b>technical-writer</b> docs in Build, ADRs at any stage</div>
   <i class="drop" style="grid-column:4;grid-row:2;margin-left:20px"></i>
   <i class="drop" style="grid-column:7;grid-row:2;margin-left:-5px"></i>
   <div class="bar" style="grid-column:3/5;grid-row:3"><b>architect</b> drafts design, criteria and slices. Read-only.</div>
@@ -293,7 +293,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
   <div class="dec c3">Each round of questions, the whole design with its test boundaries, every ADR</div>
   <div class="dec c4">The spec, the ticket split, every tracker write</div>
   <div class="dec c5"><b>Permission to build.</b> Approving a plan does not grant it.</div>
-  <div class="dec none c6">Nothing, unless scope or access is missing, or a blocker survives two repairs</div>
+  <div class="dec none c6">Nothing, unless scope or access is missing or stopped work needs a decision</div>
   <div class="dec c7"><b>Push, PR and merge.</b> One never implies the next.</div>
   <div class="dec c8">Which proposals to apply</div>
 </section>
@@ -324,9 +324,9 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
     <li><b>Capture</b>X posts, starred repos, papers, saved research</li>
     <li class="ag"><b>wiki-synthesize</b>drafts a page, with a source for each claim</li>
     <li class="ck"><b>hq wiki check</b>tests format, links, secrets</li>
-    <li class="ag"><b>wiki-librarian</b>second agent, fresh context: accept, revise once or drop</li>
+    <li class="ag"><b>wiki-librarian</b>second agent, fresh context: accept, send back for revision or drop</li>
     <li><b>Knowledge page publishes at once</b>marked unverified. Entity and analysis pages wait.</li>
-    <li class="ow"><b>Owner</b>verifies knowledge, signs entities and analyses</li>
+    <li class="ow"><b>Owner</b>can verify knowledge, signs entities and analyses</li>
   </ol>
   <ol class="flow o">
     <li><b>Machine change</b>under the workstation reference</li>
@@ -352,12 +352,13 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
       <li><b>Automatic checkpoint push</b> <span class="tag off">OFF</span> timers disabled</li></ul>
       <p class="foot">Coverage differs by runtime. Every other gate here is an instruction the agent must follow.</p></section>
     <section><h3><a class="doc" target="_top" href="../architecture/domains/memory-and-context/">What carries over</a> </h3><ul>
-      <li><b>Session start</b> loads a memory brief</li>
-      <li><b>Session end</b> queues new facts. A journal job runs every 15 minutes and feeds the next brief.</li>
+      <li><b>Session start</b> loads current instructions from local records</li>
+      <li><b>During a request</b> agents can search local Hindsight for relevant guidance</li>
+      <li><b>The journal job</b> imports sessions and updates the search index every 15 minutes and after session events</li>
       <li><b>Handoff records</b> move work between sessions, agents and machines</li>
       <li><b>Decision register and ADRs</b> hold what the owner settled and why</li></ul></section>
     <section><h3>What runs in the background</h3><ul>
-      <li><b>Services:</b> T3 Code, embedding gateway, MCP servers, <code>hq</code> command</li>
+      <li><b>Services:</b> T3 Code, Hindsight, embedding gateway, MCP servers, <code>hq</code> command</li>
       <li><b>Each night:</b> systems-scribe updates state pages</li>
       <li><b>Wiki compile and monthly upkeep</b> <span class="tag off">HELD</span> until the owner confirms the test cases</li>
       <li><b>Upstream sync:</b> prepares updates, never deploys them</li></ul></section>

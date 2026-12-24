@@ -7,7 +7,7 @@
 			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
 	})();
-</script><link rel="stylesheet" href="/harness-docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/harness-docs/_astro/common.Dj5sJ52L.css"><script type="module" src="/harness-docs/_astro/page.DAczVPFL.js"></script></head><body data-astro-cid-ofjtdp7h><a class="sl-skip-link" href="#_top" data-astro-cid-o76wtqtk>Skip to content</a><div class="page sl-flex" data-astro-cid-ip224ra5><header class="header" data-astro-cid-ip224ra5><div class="header" data-astro-cid-pvemxd5x><div class="title-wrapper sl-flex" data-astro-cid-pvemxd5x><a href="/harness-docs/" class="site-title sl-flex" data-astro-cid-sjcqhpgv><span translate="no" data-astro-cid-sjcqhpgv>Agent Harness</span></a></div><div class="sl-flex print:hidden" data-astro-cid-pvemxd5x><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-qxc54w2q="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-qxc54w2q><svg data-astro-cid-qxc54w2q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-qxc54w2q>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-qxc54w2q><kbd data-astro-cid-qxc54w2q>Ctrl</kbd><kbd data-astro-cid-qxc54w2q>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-qxc54w2q><div class="dialog-frame sl-flex" data-astro-cid-qxc54w2q><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-qxc54w2q>Cancel</button><div class="search-container" data-astro-cid-qxc54w2q><div id="starlight__search" data-astro-cid-qxc54w2q></div></div></div></dialog></site-search><script>
+</script><link rel="stylesheet" href="/harness-docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/harness-docs/_astro/common.1HvHP7QU.css"><script type="module" src="/harness-docs/_astro/page.DAczVPFL.js"></script></head><body data-astro-cid-ofjtdp7h><a class="sl-skip-link" href="#_top" data-astro-cid-o76wtqtk>Skip to content</a><div class="page sl-flex" data-astro-cid-ip224ra5><header class="header" data-astro-cid-ip224ra5><div class="header" data-astro-cid-pvemxd5x><div class="title-wrapper sl-flex" data-astro-cid-pvemxd5x><a href="/harness-docs/" class="site-title sl-flex" data-astro-cid-sjcqhpgv><span translate="no" data-astro-cid-sjcqhpgv>Agent Harness</span></a></div><div class="sl-flex print:hidden" data-astro-cid-pvemxd5x><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-qxc54w2q="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-qxc54w2q><svg data-astro-cid-qxc54w2q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-brpt2qf4><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-qxc54w2q>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-qxc54w2q><kbd data-astro-cid-qxc54w2q>Ctrl</kbd><kbd data-astro-cid-qxc54w2q>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-qxc54w2q><div class="dialog-frame sl-flex" data-astro-cid-qxc54w2q><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-qxc54w2q>Cancel</button><div class="search-container" data-astro-cid-qxc54w2q><div id="starlight__search" data-astro-cid-qxc54w2q></div></div></div></dialog></site-search><script>
 	(() => {
 		const openBtn = document.querySelector('button[data-open-modal]');
 		const shortcut = openBtn?.querySelector('kbd');
@@ -84,7 +84,7 @@ A changed decision gets a new record, and the old one points to it.</p>
 <td>In force</td>
 </tr>
 <tr>
-<td>Let the lead agent resolve clear local destinations</td>
+<td>Let a session that works directly with the owner resolve clear local destinations</td>
 <td>Asking again after the owner named a target added nothing. Delegated work still asks</td>
 <td>In force</td>
 </tr>
@@ -114,28 +114,33 @@ A changed decision gets a new record, and the old one points to it.</p>
 <td>Accepted, rolling out</td>
 </tr>
 <tr>
-<td>Create or refresh repository instructions automatically</td>
-<td>Missing or stale instructions send agents the wrong way</td>
-<td>Accepted, not built</td>
+<td>Finish documentation in Build and check it in Verify</td>
+<td>Documentation done after review sent finished changes back to Build, and a date check missed same-day edits. A content fingerprint replaces it</td>
+<td>Accepted, rolling out</td>
 </tr>
 <tr>
 <td>Review every lasting decision for a record</td>
 <td>Decisions made outside design sessions were losing their reasons</td>
-<td>Accepted, not built</td>
+<td>In force, by instruction</td>
 </tr>
 <tr>
-<td>Show the stage, skill, responsible role and next decision on substantive replies</td>
+<td>Show the stage, skill, responsible role and next decision on the Chief of Staff’s substantive replies</td>
 <td>The owner should see where the work stands without asking</td>
 <td>In force, by instruction. Not yet measured</td>
 </tr>
 <tr>
-<td>Track every component’s work in one private tracker</td>
+<td>Keep work in the central private tracker until a component is enrolled</td>
 <td>Separate trackers made work across repositories hard to find</td>
-<td>In force</td>
+<td>In force for shared, local-only and unenrolled work</td>
 </tr>
 <tr>
-<td>Keep the spec in the issue text and derive its label</td>
-<td>A label helps to find a spec but must not replace it</td>
+<td>Track component work in its own repository and group it in one private project</td>
+<td>Keep ownership close to the code while showing shared work together</td>
+<td>Accepted, pending verification in each repository</td>
+</tr>
+<tr>
+<td>Keep the spec in the issue text</td>
+<td>The label or native Artifact field helps people find it</td>
 <td>In force</td>
 </tr>
 <tr>
@@ -152,6 +157,46 @@ A changed decision gets a new record, and the old one points to it.</p>
 <td>Publish this site from the private repository to a public one that holds only finished pages</td>
 <td>One place to edit, no private source next to a public site</td>
 <td>In force</td>
+</tr>
+<tr>
+<td>Give each work item its own Project Manager session</td>
+<td>One lead agent coordinating every build runs out of context and attention. A manager for each item keeps one lead and lets more projects run at once. T3 Code supplies the role</td>
+<td>Role delivery is live. The full lifecycle is still being verified</td>
+</tr>
+<tr>
+<td>Send routine issue status updates through one shared writer, and close an issue after sign-off and merge</td>
+<td>Several managers changing status at once would collide, and issues were falling behind the work. One checked writer applies each update and reads it back</td>
+<td>Accepted, not built</td>
+</tr>
+<tr>
+<td>Collect owner decisions in one signed-in Inbox</td>
+<td>Questions were scattered over many threads and relayed by hand. One place, with a sign-in for approvals, gives each decision a single record</td>
+<td>Accepted, not built</td>
+</tr>
+<tr>
+<td>Build the Harness workspace into the desktop client</td>
+<td>Decisions, portfolio, queue and observability belong beside the threads, not in a separate window. A way back to the standard client always stays</td>
+<td>Accepted, not built</td>
+</tr>
+<tr>
+<td>Show work in a read-only portfolio and pull finished work from a queue</td>
+<td>The lead agent should see what is active, blocked or waiting without reading each manager’s conversation. The owner reviews each merge from its pull request description</td>
+<td>Accepted, not built</td>
+</tr>
+<tr>
+<td>Use local Hindsight for search by meaning and correction discovery</td>
+<td>Agents can find instructions phrased differently and check the original source. A match cannot become a rule automatically</td>
+<td>In force</td>
+</tr>
+<tr>
+<td>Send decision corrections to affected agents through Memory</td>
+<td>A changed decision should reach the sessions that still use the old one, without sending every agent the whole history</td>
+<td>Accepted, not built</td>
+</tr>
+<tr>
+<td>Make side chats helpers that change nothing unless asked</td>
+<td>A side chat took the lead role, which conflicts with having one lead. The helper leaves the main chat in charge</td>
+<td>Role delivery is live. The helper’s behavior still needs a live check</td>
 </tr>
 </tbody>
 </table>
@@ -210,4 +255,4 @@ A changed decision gets a new record, and the old one points to it.</p>
 </tr>
 </tbody>
 </table>
-</div><footer class="sl-flex" data-astro-cid-rrd44eka><div class="meta sl-flex" data-astro-cid-rrd44eka><p>Last updated: <time datetime="2026-12-23T00:00:00.000Z">Dec 23, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-rd3spmu4><a href="/harness-docs/governance/standards/" rel="prev" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-rd3spmu4>Previous<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Standards</span></span></a><a href="/harness-docs/governance/documentation/" rel="next" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-rd3spmu4>Next<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Documentation ownership</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
+</div><footer class="sl-flex" data-astro-cid-rrd44eka><div class="meta sl-flex" data-astro-cid-rrd44eka><p>Last updated: <time datetime="2026-12-24T00:00:00.000Z">Dec 24, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-rd3spmu4><a href="/harness-docs/governance/standards/" rel="prev" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-rd3spmu4>Previous<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Standards</span></span></a><a href="/harness-docs/governance/documentation/" rel="next" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-rd3spmu4>Next<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Documentation ownership</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

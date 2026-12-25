@@ -89,7 +89,7 @@ Each output is the next stage’s input.</p>
 <td>4 Plan</td>
 <td><code dir="auto">eng-spec</code>, <code dir="auto">eng-tickets</code>, <code dir="auto">eng-eval</code></td>
 <td>A spec, tickets and test cases</td>
-<td>The spec, the ticket split, every tracker write</td>
+<td>The spec. Its approval covers the tickets</td>
 </tr>
 <tr>
 <td>5 Build</td>
@@ -197,7 +197,7 @@ Work that needs no tracking, such as a quick fix, can go without an issue.</p>
 </table>
 <p>A spec links to its decision records. The records never link back to issues.
 A spec that needs no tickets stands alone. It is still one issue, and its decisions still get their records.
-A shared outcome is an <strong>Epic</strong> only when its native issue type is explicitly approved. Linking tickets does not change its type.</p>
+A shared outcome is an <strong>Epic</strong> only when it has the native issue type. Linking tickets does not change its type.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="from-ticket-to-work">From ticket to work</h3><a class="sl-anchor-link" href="#from-ticket-to-work"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “From ticket to work”</span></a></div>
 <p>An open issue has one status: backlog, ready, active or review.
 Ready means planned, not permitted.
@@ -232,10 +232,11 @@ A claim gives no permission to build. That comes from the owner.</p>
 <p>A <strong>status update</strong> is a change on the issue itself: a move to the next or previous status, or the blocked label added or removed.
 It is not a message to the owner.
 Moving a ticket from ready to active also needs a startable result.
-An agent makes these updates without asking each time only if the owner <a href="/harness-docs/workflow/approvals/#choices-at-each-step">switched them on</a> for that issue and that build.</p>
+On the owner’s private trackers an agent makes these updates without asking.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="closing">Closing</h3><a class="sl-anchor-link" href="#closing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Closing”</span></a></div>
-<p>Closing an issue needs the owner’s approval.
+<p>On the owner’s private trackers, closing an issue needs evidence, not an approval.
 A ticket can close as completed once its acceptance criteria and required checks pass.
 A ticket that waits for another one is released only when that one is completed and its result is in the code the new work starts from.
+A script removes the blocked label and the links to finished blockers. It leaves a reason written in words for an agent to check.
 A parent can close as completed once its own criteria pass and its tickets are completed. Dropping a ticket from it needs the owner’s approval.</p>
 </div><footer class="sl-flex" data-astro-cid-rrd44eka><div class="meta sl-flex" data-astro-cid-rrd44eka><p>Last updated: <time datetime="2026-12-24T00:00:00.000Z">Dec 24, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-rd3spmu4><a href="/harness-docs/workflow/routes/" rel="prev" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-rd3spmu4>Previous<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Routes</span></span></a><a href="/harness-docs/workflow/agents/" rel="next" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-rd3spmu4>Next<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Agents</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

@@ -101,7 +101,7 @@
 <td>Confirmation</td>
 </tr>
 <tr>
-<td>Settle open design questions, test boundaries or the ticket split</td>
+<td>Settle open design questions, or test boundaries</td>
 <td>Confirmation</td>
 </tr>
 <tr>
@@ -121,8 +121,12 @@
 <td>Owner only</td>
 </tr>
 <tr>
-<td>Create or change issues</td>
-<td>Owner only. Routine status updates can be switched on for one build</td>
+<td>Create, change, label, link, close or reopen issues on the owner’s private trackers</td>
+<td>Autonomous, by a standing grant</td>
+</tr>
+<tr>
+<td>Change issues anywhere else, or delete one</td>
+<td>Owner only</td>
 </tr>
 <tr>
 <td>Push, open a pull request, merge</td>
@@ -150,7 +154,7 @@
 <tbody>
 <tr>
 <td>Plan</td>
-<td>Approve the plan only, approve and publish the issues shown, or revise</td>
+<td>Approve the spec, or revise it. Its tickets are then published without another question</td>
 </tr>
 <tr>
 <td>Build</td>
@@ -166,9 +170,8 @@
 </tr>
 </tbody>
 </table>
-<p>The build card has one extra question for a tracked issue, and the answer is no unless the owner says yes: may the agent make routine <a href="/harness-docs/workflow/stages/#status-updates">status updates</a>?
-A yes covers one issue and ends with the build or at its expiry, whichever comes first.
-It never covers comments, links, closing or other issues.</p>
+<p>The question that asks permission to build lists the new files and folders the work will create, and a yes covers them.
+Another new location needs its own question, also in a session that works directly with the owner.</p>
 <p>Required reviews and checks are never offered as a choice.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="what-counts-as-approval">What counts as approval</h2><a class="sl-anchor-link" href="#what-counts-as-approval"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What counts as approval”</span></a></div>
 <ul>
@@ -192,12 +195,8 @@ It never covers comments, links, closing or other issues.</p>
 <td>Building it</td>
 </tr>
 <tr>
-<td>A plan</td>
-<td>Publishing its issues</td>
-</tr>
-<tr>
 <td>Building it</td>
-<td>Pushing it, or updating its issue</td>
+<td>Pushing it</td>
 </tr>
 <tr>
 <td>A push</td>
@@ -215,6 +214,10 @@ It never covers comments, links, closing or other issues.</p>
 <td>A service’s standing grant</td>
 <td>The same action by an agent</td>
 </tr>
+<tr>
+<td>Changing issues</td>
+<td>Starting the work they describe</td>
+</tr>
 </tbody>
 </table>
-</div><footer class="sl-flex" data-astro-cid-rrd44eka><div class="meta sl-flex" data-astro-cid-rrd44eka><p>Last updated: <time datetime="2026-12-23T00:00:00.000Z">Dec 23, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-rd3spmu4><a href="/harness-docs/workflow/agents/" rel="prev" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-rd3spmu4>Previous<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Agents</span></span></a><a href="/harness-docs/governance/standards/" rel="next" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-rd3spmu4>Next<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Standards</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
+</div><footer class="sl-flex" data-astro-cid-rrd44eka><div class="meta sl-flex" data-astro-cid-rrd44eka><p>Last updated: <time datetime="2026-12-24T00:00:00.000Z">Dec 24, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-rd3spmu4><a href="/harness-docs/workflow/agents/" rel="prev" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-rd3spmu4>Previous<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Agents</span></span></a><a href="/harness-docs/governance/standards/" rel="next" data-astro-cid-rd3spmu4><svg data-astro-cid-rd3spmu4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-brpt2qf4><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-rd3spmu4>Next<br data-astro-cid-rd3spmu4><span class="link-title" data-astro-cid-rd3spmu4>Standards</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

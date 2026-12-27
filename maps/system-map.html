@@ -58,7 +58,6 @@ h1 { font-size: 27px; line-height: 1.15; letter-spacing: -0.01em; }
 /* shared pieces */
 .tag { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 5px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
 .tag.off { color: var(--off); background: var(--off-bg); }
-.tag.adv { color: var(--plan); border: 1px solid var(--plan-line); padding: 2px 4px; }
 .n { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 700 11px/1 var(--sans); vertical-align: 1px; flex: none; text-decoration: none; }
 code, .sk { font-family: var(--mono); font-size: 12px; }
 svg { display: block; overflow: visible; }
@@ -77,7 +76,6 @@ svg text.s { font-weight: 650; fill: var(--ink); }
 .box p { color: var(--ink-2); }
 .box.own { background: var(--own-bg); border-color: var(--own-line); }
 .box.own h3 { color: var(--own); }
-.box.adv { border: 1.5px dashed var(--plan-line); }
 .box.cos { background: var(--agent-bg); border: 2px solid var(--agent); }
 .box.cos h3 { font-size: 17px; color: var(--agent); }
 .box.next::after, .flow > li:not(:last-child)::after { content: ""; position: absolute; left: 100%; top: 50%; width: 27px; height: 11px; margin: -5.5px 0 0 1px; background: var(--wire); clip-path: polygon(0 42%, 62% 42%, 62% 0, 100% 50%, 62% 100%, 62% 58%, 0 58%); }
@@ -185,7 +183,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
     <li><i class="sw o"></i>The owner decides</li>
     <li><i class="sw c"></i>A check must pass</li>
     <li><i class="ld"></i><i class="ld g2"></i>Gate between stages</li>
-    <li><i class="sw p"></i>Planned, or a hint only</li>
+    <li><i class="sw p"></i>Planned</li>
     <li><span class="tag off">OFF</span>Built, not active</li>
     
     <li><i class="lb"></i>Work goes back</li>
@@ -195,7 +193,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
 <section class="intake" aria-label="Stage 1, intake">
   <div class="box own next"><h3>Owner</h3><p>Asks, decides, approves</p></div>
   <div class="box next"><h3>T3 Code</h3><p>Desktop, browser or phone. A CLI can also be opened directly.</p></div>
-  <div class="box adv next"><h3><a class="doc" target="_top" href="../architecture/domains/orchestration/">Router</a> <span class="tag adv">HINT ONLY</span> </h3><p>Suggests a path, role and skill. Grants nothing, blocks nothing.</p></div>
+  <div class="box next"><h3><a class="doc" target="_top" href="../architecture/domains/orchestration/">Router</a> <span class="tag off">OFF</span> </h3><p>Retired on 2026-12-25. The size table in the kickoff replaces it.</p></div>
   <div class="box next"><h3>Agent runtime</h3><p>Claude Code, Codex or Antigravity</p></div>
   <div class="box next"><h3>Loaded at start</h3><p>Global profile, nearest <code>AGENTS.md</code>, memory brief</p></div>
   <div class="box cos"><h3><a class="doc" target="_top" href="../workflow/agents/">1 Intake: lead session</a> </h3><p>Settles the target, goal, authority and proof of done, then takes the lightest route that fits, and asks when the target is unclear. How-to questions go to <span class="sk">sdlc-help</span>.</p></div>
@@ -257,7 +255,7 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
   <div class="bar lead" style="grid-column:2/9;grid-row:1"><b>Lead session</b> leads every stage, briefs each specialist, re-runs their checks and keeps small tasks. The authorized integrator combines one result at a time.</div>
   <div class="bar work" style="grid-column:2/4;grid-row:2"><b>researcher</b> gathers cited evidence. Read-only.</div>
   <div class="bar work" style="grid-column:5;grid-row:2/4"><b>engineer</b> builds and tests, only in assigned paths. Parallel tickets each get a worktree.</div>
-  <div class="bar work" style="grid-column:6;grid-row:2"><b>qa-engineer</b> uses the real app, for large or risky changes</div>
+  <div class="bar work" style="grid-column:6;grid-row:2"><b>qa-engineer</b> uses the real app, only when the change needs it</div>
   <div class="bar work" style="grid-column:7;grid-row:2"><b>technical-writer</b> docs in Build, ADRs at any stage</div>
   <i class="drop" style="grid-column:4;grid-row:2;margin-left:20px"></i>
   <i class="drop" style="grid-column:7;grid-row:2;margin-left:-5px"></i>
@@ -311,9 +309,8 @@ a.doc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
 
 <section class="g row" aria-label="Planned">
   <div class="lab">Planned<small>Not running today</small></div>
-  <div class="plan" style="grid-column:2/5"><b>Router in charge.</b> It would choose the route, keep durable jobs and enforce stop controls. Design accepted.</div>
-  <div class="plan" style="grid-column:5/8"><b>Software factory.</b> T3 Code Workflows would run build, debug, verify and document. Proposed, no proof of concept yet.</div>
-  <div class="plan" style="grid-column:8"><b>Behavior tests</b> for these stages. Cases drafted, runs paused.</div>
+  <div class="plan" style="grid-column:2/6"><b>Software factory.</b> T3 Code Workflows would run build, debug, verify and document. Proposed, no proof of concept yet.</div>
+  <div class="plan" style="grid-column:6/9"><b>Behavior tests</b> for these stages. Cases drafted, runs paused.</div>
 </section>
 
 </div>

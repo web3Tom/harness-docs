@@ -62,7 +62,7 @@ Read it from top to bottom. Underlined labels link to the page that explains tha
 <div class="map not-content" data-map data-astro-cid-ihyf5f6q><iframe src="/harness-docs/maps/system-map.html" title="System map: how one request moves through the harness" width="1584" height="1900" data-astro-cid-ihyf5f6q></iframe></div><p data-astro-cid-ihyf5f6q><a href="/harness-docs/maps/system-map.html" data-astro-cid-ihyf5f6q>Open the map on its own page</a></p><script type="module">var e=1584;for(let t of document.querySelectorAll(`[data-map]`)){let n=t.querySelector(`iframe`),r=()=>{n.height=`0`;let r=n.contentDocument?.documentElement.scrollHeight??0;if(r<200){n.height=`1900`;return}let i=Math.max(.62,Math.min(1,t.clientWidth/e));n.height=String(r),n.style.transform=`scale(${i})`,n.style.marginRight=`${e*(i-1)}px`,n.style.marginBottom=`${r*(i-1)}px`};n.addEventListener(`load`,r),new ResizeObserver(r).observe(t),r()}</script>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-map-in-words">The map in words</h2><a class="sl-anchor-link" href="#the-map-in-words"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The map in words”</span></a></div>
 <ol>
-<li>The owner asks for something in T3 Code. The <a href="/harness-docs/architecture/domains/orchestration/">router</a> adds a hint about the path, and nothing depends on it.</li>
+<li>The owner asks for something in T3 Code. It starts a session and tells it its role, if it has one.</li>
 <li>The <a href="/harness-docs/workflow/agents/#the-lead-session">lead session</a> settles the target, the goal, the authority and the proof of done.</li>
 <li>It picks the lightest <a href="/harness-docs/workflow/routes/">route</a> that fits. A direct answer ends there. Knowledge and machine work have their own lane.</li>
 <li>Delivery work passes through up to seven <a href="/harness-docs/workflow/stages/">stages</a>: Investigate, Design, Plan, Build, Verify, Ship, Reflect. A task uses only the stages it needs.</li>
@@ -82,7 +82,7 @@ Read it from top to bottom. Underlined labels link to the page that explains tha
 </thead>
 <tbody>
 <tr>
-<td>Router, T3 Code</td>
+<td>T3 Code</td>
 <td><a href="/harness-docs/architecture/domains/orchestration/">Orchestration</a></td>
 </tr>
 <tr>
